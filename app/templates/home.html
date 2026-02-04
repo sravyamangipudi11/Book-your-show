@@ -1,0 +1,44 @@
+{% extends "layouts/base.html" %}
+{% block title %}Book Your Show{% endblock %}
+
+{% block content %}
+<div style="
+    background: url('/static/images/ui/home_bg.png') center/cover no-repeat;
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+">
+    <div style="
+        background: rgba(0,0,0,0.75);
+        padding: 40px;
+        border-radius: 12px;
+        text-align: center;
+        color: white;
+        max-width: 600px;
+    ">
+        <img src="/static/images/ui/book_your_show.png"
+             alt="Book Your Show"
+             style="max-width:100%; margin-bottom:20px;">
+
+        <p style="font-size:18px; margin-bottom:25px;">
+            Book movies across cities, theatres and shows.<br>
+            Smart seat selection. Real cinema experience.
+        </p>
+
+        <a href="/cities"
+           style="
+                background:#e50914;
+                color:white;
+                padding:12px 25px;
+                border-radius:6px;
+                text-decoration:none;
+                font-size:18px;
+                font-weight:bold;
+           ">
+            🎟 Select City
+        </a>
+    </div>
+</div>
+{% endblock %}

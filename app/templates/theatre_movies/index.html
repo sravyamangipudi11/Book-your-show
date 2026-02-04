@@ -1,0 +1,132 @@
+{% extends "layouts/base.html" %}
+{% block title %}Movies{% endblock %}
+
+{% block content %}
+
+<h2 style="margin-bottom:20px;">
+🎬 Movies at {{ theatre.name }}
+</h2>
+
+<!-- NOW SHOWING -->
+<h3 style="margin-bottom:15px;">🎟 Now Showing</h3>
+
+<div style="
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap:30px;
+    margin-bottom:45px;
+">
+
+{% for movie in released_movies %}
+<a href="/movies/{{ movie.theatre_movie_id }}/shows"
+   style="text-decoration:none; color:black;">
+
+    <div style="
+        border-radius:14px;
+        background:white;
+        box-shadow:0 6px 16px rgba(0,0,0,0.2);
+        padding:14px;
+        transition:transform 0.2s ease, box-shadow 0.2s ease;
+    "
+    onmouseover="
+        this.style.transform='translateY(-6px)';
+        this.style.boxShadow='0 12px 24px rgba(0,0,0,0.3)';
+    "
+    onmouseout="
+        this.style.transform='none';
+        this.style.boxShadow='0 6px 16px rgba(0,0,0,0.2)';
+    "
+    >
+
+        <!-- POSTER -->
+        <div style="
+            height:320px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            overflow:hidden;
+            background:#f2f2f2;
+            border-radius:10px;
+        ">
+            <img
+              src="{{ url_for('static', filename='images/movies/' ~ movie.poster) }}"
+              alt="{{ movie.title }}"
+              style="
+                max-width:100%;
+                max-height:100%;
+                object-fit:contain;
+              ">
+        </div>
+
+        <!-- INFO -->
+        <div style="margin-top:12px;">
+            <div style="font-size:17px; font-weight:800;">
+                {{ movie.title }}
+            </div>
+            <div style="font-size:13px; color:#555;">
+                {{ movie.language }} • {{ movie.duration }} mins
+            </div>
+        </div>
+
+    </div>
+</a>
+{% endfor %}
+
+</div>
+
+<!-- UPCOMING -->
+<h3 style="margin-bottom:15px;">⏳ Upcoming Movies</h3>
+
+<div style="
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap:30px;
+">
+
+{% for movie in upcoming_movies %}
+<div style="
+    border-radius:14px;
+    background:#fafafa;
+    box-shadow:0 4px 12px rgba(0,0,0,0.15);
+    padding:14px;
+">
+
+    <div style="
+        height:320px;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        overflow:hidden;
+        background:#f2f2f2;
+        border-radius:10px;
+    ">
+        <img
+          src="{{ url_for('static', filename='images/movies/' ~ movie.poster) }}"
+          alt="{{ movie.title }}"
+          style="
+            max-width:100%;
+            max-height:100%;
+            object-fit:contain;
+          ">
+    </div>
+
+    <div style="margin-top:12px;">
+        <div style="font-size:16px; font-weight:800;">
+            {{ movie.title }}
+        </div>
+        <div style="margin-top:6px; color:#e50914; font-weight:700;">
+            ❤️ {{ movie.interest_count }} interested
+        </div>
+    </div>
+
+</div>
+{% endfor %}
+
+</div>
+
+<a href="/cities/{{ theatre.city_id }}/theatres"
+   style="display:inline-block; margin-top:35px;">
+    ← Back to Theatres
+</a>
+
+{% endblock %}

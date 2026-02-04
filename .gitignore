@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environment
+venv/
+
+# Local database
+*.db
+
+# OS / Editor
+.DS_Store
+.idea/
+.vscode/
+
+# Env files
+.env

@@ -1,0 +1,160 @@
+/* =====================
+   GENERAL
+===================== */
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+}
+
+nav a {
+    margin-right: 15px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.container {
+    margin-top: 20px;
+}
+
+/* =====================
+   MOVIE GRID (HOME)
+===================== */
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.movie-card {
+    border: 1px solid #ddd;
+    padding: 12px;
+    border-radius: 10px;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* POSTER */
+.movie-poster {
+    width: 100%;
+    height: 340px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* TEXT */
+.movie-card h3 {
+    margin: 10px 0 5px 0;
+}
+
+.movie-card .desc {
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+.movie-card .meta {
+    font-size: 13px;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+/* BUTTON */
+.book-btn {
+    padding: 8px 14px;
+    border: none;
+    background-color: #e50914;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.book-btn:hover {
+    background-color: #b20710;
+}
+
+/* =====================
+   THEATRE / SEATS
+===================== */
+.theatre {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px;
+}
+
+/* ONE ROW */
+.seat-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.row-label {
+    width: 22px;
+    margin-right: 10px;
+    font-weight: bold;
+}
+
+/* SEAT WRAPPER */
+.seat {
+    position: relative;
+    margin: 0 5px;
+}
+
+/* HIDE CHECKBOX */
+.seat input {
+    display: none;
+}
+
+/* SEAT BOX */
+.seat span {
+    display: inline-block;
+    width: 32px;
+    height: 32px;
+    line-height: 32px;
+    border: 1px solid #444;
+    border-radius: 4px;
+    background-color: #e0ffe0;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    font-size: 12px;
+}
+
+/* SELECTED SEAT */
+.seat input:checked + span {
+    background-color: #4caf50;
+    color: white;
+    border-color: #2e7d32;
+}
+
+/* BOOKED SEAT */
+.seat.booked span {
+    background-color: #ffcccc;
+    cursor: not-allowed;
+    border-color: #cc0000;
+}
+
+/* =====================
+   SCREEN
+===================== */
+.screen {
+    width: 60%;
+    margin: 25px auto 30px auto;
+    padding: 10px;
+    text-align: center;
+    background: #ddd;
+    font-weight: bold;
+    border-radius: 5px;
+    letter-spacing: 2px;
+}
+
+.seat.recommended {
+    background-color: #ffe066;
+    border: 2px solid #333;
+}

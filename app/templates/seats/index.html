@@ -1,0 +1,167 @@
+{% extends "layouts/base.html" %}
+{% block title %}Select Seats{% endblock %}
+
+{% block content %}
+
+<h2 style="text-align:center; margin-bottom:6px; font-size:26px;">
+🎬 {{ show.title }}
+</h2>
+
+<p style="text-align:center; font-size:16px; color:#444; margin-top:0;">
+{{ show.theatre_name }} | {{ show.show_date }} | {{ show.show_time }}
+</p>
+
+<div class="page-row">
+
+<!-- LEFT 75% : SEATS -->
+<div class="seats-zone">
+
+    <div class="seat-wrapper">
+
+        <p style="color:#2e7d32; font-weight:700; margin-bottom:14px; text-align:center;">
+            ⭐ Suggested seats are pre-selected for best viewing experience
+        </p>
+
+        {% for row, count in seat_layout.items() %}
+        <div class="seat-row" data-row="{{ row }}">
+            <div class="row-label">{{ row }}</div>
+
+            {% for num in range(1, count + 1) %}
+                {% set seat = row ~ num %}
+                <div
+                    class="seat {% if seat in booked_seats %}booked{% endif %}"
+                    data-seat="{{ seat }}"
+                    data-row="{{ row }}"
+                    data-num="{{ num }}"
+                    data-price="{{ 250 if row in ['A','B','C'] else 180 if row in ['D','E','F'] else 120 }}"
+                    title="Seat {{ seat }} – ₹{{ 250 if row in ['A','B','C'] else 180 if row in ['D','E','F'] else 120 }}"
+                >
+                    {{ num }}
+                </div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+
+        <div class="screen">SCREEN THIS SIDE</div>
+
+        <!-- BACK TO SHOWS -->
+        <div style="margin-top:18px; text-align:left; width:100%;">
+            <a href="{{ url_for('shows.select_show', theatre_movie_id=show.theatre_movie_id) }}"
+               style="font-weight:700; text-decoration:none;">
+                ← Back to Shows
+            </a>
+        </div>
+
+    </div>
+</div>
+
+<!-- RIGHT 25% : TICKET -->
+<div class="ticket-zone">
+    <div class="ticket-box">
+        <h3>🎟 Your Ticket</h3>
+
+        <p><b>Selected Seats:</b><br>
+            <span id="seatList">—</span>
+        </p>
+
+        <p><b>People:</b> <span id="peopleCount">0</span></p>
+
+        <p style="font-size:18px;">
+            <b>Total Price:</b> ₹<span id="totalPrice">0</span>
+        </p>
+
+        <p style="font-size:13px; color:#666;">
+            A–C: ₹250 | D–F: ₹180 | G–H: ₹120
+        </p>
+
+        <!-- ✅ ONLY FIXED PART -->
+        <form method="post" action="/book/{{ show.id }}">
+            <input type="hidden" name="seats" id="selectedSeats">
+            <input type="hidden" name="total_price" id="totalPriceInput">
+            <button type="submit" id="confirmBtn" disabled class="book-btn">
+                Confirm Booking
+            </button>
+        </form>
+    </div>
+</div>
+
+</div>
+
+<style>
+/* UNCHANGED — EXACTLY YOUR CODE */
+.page-row { display:flex; width:100%; }
+.seats-zone { width:75%; display:flex; justify-content:center; }
+.seat-wrapper { max-width:720px; width:100%; display:flex; flex-direction:column; align-items:center; }
+.ticket-zone { width:25%; display:flex; justify-content:center; align-items:center; }
+.seat-row { display:flex; align-items:center; margin-bottom:10px; }
+.row-label { width:22px; font-weight:bold; margin-right:6px; }
+.seat { width:36px; height:36px; margin:4px; border:1.5px solid #333; border-radius:6px; text-align:center; line-height:36px; cursor:pointer; background:#e6ffe6; transition:all 0.2s ease; }
+.seat:hover { transform:scale(1.12); }
+.seat.booked { background:#aaa; cursor:not-allowed; }
+.seat.selected { background:#2ecc71; color:white; }
+.seat.suggested { outline:3px solid gold; }
+.screen { margin-top:22px; width:90%; padding:12px; background:linear-gradient(#ccc,#eee); border-radius:10px; font-weight:900; text-align:center; }
+.ticket-box { width:300px; padding:20px; border-radius:14px; background:#fff; box-shadow:0 10px 25px rgba(0,0,0,0.2); text-align:center; }
+</style>
+
+<script>
+let selected = [];
+const MAX_SEATS = 5;
+
+document.addEventListener("DOMContentLoaded", () => {
+    const preferred = [["A",5,10],["B",5,10],["C",5,10],["D",4,9]];
+
+    for (let [row,start,end] of preferred) {
+        const block = [];
+        for (let i=start;i<=end;i++) {
+            const s = document.querySelector(`.seat[data-seat="${row}${i}"]:not(.booked)`);
+            if (s) block.push(s);
+        }
+        if (block.length >= 2) {
+            block.slice(0,2).forEach(seat => {
+                seat.classList.add("selected","suggested");
+                selected.push(seat.dataset.seat);
+            });
+            break;
+        }
+    }
+    updateTicket();
+});
+
+document.querySelectorAll(".seat").forEach(seat => {
+    if (seat.classList.contains("booked")) return;
+
+    seat.addEventListener("click", () => {
+        const s = seat.dataset.seat;
+
+        if (seat.classList.contains("selected")) {
+            seat.classList.remove("selected","suggested");
+            selected = selected.filter(x => x !== s);
+        } else {
+            if (selected.length >= MAX_SEATS) {
+                alert("Maximum 5 seats allowed.");
+                return;
+            }
+            seat.classList.add("selected");
+            selected.push(s);
+        }
+        updateTicket();
+    });
+});
+
+function updateTicket() {
+    let total = 0;
+    document.querySelectorAll(".seat.selected").forEach(s => {
+        total += parseInt(s.dataset.price);
+    });
+
+    document.getElementById("seatList").innerText = selected.join(", ") || "—";
+    document.getElementById("peopleCount").innerText = selected.length;
+    document.getElementById("totalPrice").innerText = total;
+    document.getElementById("selectedSeats").value = selected.join(",");
+    document.getElementById("totalPriceInput").value = total;
+    document.getElementById("confirmBtn").disabled = selected.length === 0;
+}
+</script>
+
+{% endblock %}

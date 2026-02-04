@@ -1,0 +1,100 @@
+{% extends "layouts/base.html" %}
+{% block title %}My Bookings{% endblock %}
+
+{% block content %}
+
+<h2 style="margin-bottom:25px;">🎟 My Bookings</h2>
+
+{% if bookings|length == 0 %}
+    <p>No bookings yet.</p>
+{% endif %}
+
+<div style="display:grid; gap:25px;">
+
+{% for booking in bookings %}
+<div style="
+    display:grid;
+    grid-template-columns: 160px 1fr;
+    gap:20px;
+    padding:18px;
+    border-radius:14px;
+    background:#111;
+    color:white;
+    box-shadow:0 8px 18px rgba(0,0,0,0.35);
+">
+
+    <!-- POSTER -->
+    <div style="
+        border-radius:10px;
+        overflow:hidden;
+        background:black;
+    ">
+        <img src="{{ url_for('static', filename='images/movies/' ~ booking.poster) }}"
+             style="width:100%; height:100%; object-fit:cover;">
+    </div>
+
+    <!-- DETAILS -->
+    <div>
+
+        <h3 style="margin:0; color:#e50914;">
+            {{ booking.movie_title }}
+        </h3>
+
+        <p style="margin:6px 0; color:#ccc;">
+            {{ booking.city_name }} • {{ booking.theatre_name }}
+        </p>
+
+        <p>
+            📅 {{ booking.show_date }} <br>
+            ⏰ {{ booking.show_time }}
+        </p>
+
+        <p>
+            💺 Seats: <strong>{{ booking.seats }}</strong>
+        </p>
+
+        <p>
+            💰 Total: ₹{{ booking.total_price }}
+        </p>
+
+        <div style="margin-top:10px; display:flex; gap:12px;">
+
+            <!-- DOWNLOAD TICKET -->
+            <a href="/booking/{{ booking.id }}/ticket"
+               style="
+                   padding:6px 14px;
+                   background:#e50914;
+                   color:white;
+                   border-radius:6px;
+                   text-decoration:none;
+                   font-size:14px;
+               ">
+                ⬇ Download Ticket
+            </a>
+
+            <!-- CANCEL -->
+            <form method="post"
+                  action="/booking/{{ booking.id }}/cancel"
+                  onsubmit="return confirm('Cancel this booking?');">
+                <button type="submit"
+                        style="
+                            padding:6px 14px;
+                            background:#333;
+                            color:white;
+                            border:none;
+                            border-radius:6px;
+                            cursor:pointer;
+                        ">
+                    ❌ Cancel
+                </button>
+            </form>
+
+        </div>
+
+    </div>
+</div>
+{% endfor %}
+
+</div>
+
+{% endblock %}

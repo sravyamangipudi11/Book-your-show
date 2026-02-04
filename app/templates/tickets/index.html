@@ -1,0 +1,172 @@
+{% extends "layouts/base.html" %}
+{% block title %}Booking Confirmed{% endblock %}
+
+{% block content %}
+
+<div style="display:flex; justify-content:center; margin-top:28px;">
+
+    <!-- 🎟️ TICKET CARD -->
+    <div id="ticket-card" class="glow-ticket" 
+        style="
+            background:white;
+            padding:30px 40px;
+            border-radius:18px;
+            width:820px;
+            position:relative;
+        ">
+
+        <!-- 🎬 WATERMARK BACKGROUND -->
+        <!-- 🎬 WATERMARK BACKGROUND (SAFE METHOD) -->
+        <img
+            src="{{ url_for('static', filename='images/ui/book_your_show.png') }}"
+            alt="Book Your Show"
+            style="
+                position:absolute;
+                top:15%;
+                left:72%;
+                transform:translate(-50%, -50%);
+                width:360px;
+                opacity:0.95;
+                pointer-events:none;
+                z-index:0;
+            ">
+
+        <!-- CONTENT -->
+        <div style="position:relative; z-index:1;">
+
+            <h2 style="
+                text-align:left;
+                margin-bottom:4px;
+                font-size:35px;
+            ">
+                🎟 Booking Confirmed
+            </h2>
+
+            <p style="
+                text-align:left;
+                color:#555;
+                font-size:18px;
+                margin-bottom:14px;
+            ">
+                Enjoy your movie experience 🍿
+            </p>
+
+
+            <div
+                style="
+                    display:grid;
+                    grid-template-columns:1.35fr 1fr;
+                    gap:24px;
+                    align-items:center;
+                ">
+
+                <!-- LEFT INFO -->
+                <div style="font-size:21px; line-height:1.85;">
+                    <p>🎬 <b>Movie:</b> {{ booking.title }}</p>
+                    <p>🏢 <b>Theatre:</b> {{ booking.theatre_name }}</p>
+                    <p>🌆 <b>City:</b> {{ booking.city_name }}</p>
+                    <p>📅 <b>Date:</b> {{ booking.show_date }}</p>
+                    <p>⏰ <b>Time:</b> {{ booking.show_time }}</p>
+                    <p>💺 <b>Seats:</b> {{ booking.seats }}</p>
+
+                    <p style="margin-top:10px; font-size:23px;">
+                        💰 <b>Total Paid:</b> ₹{{ booking.total_price }}
+                    </p>
+                </div>
+
+                <!-- RIGHT VISUAL -->
+                <div
+                    style="
+                        display:flex;
+                        flex-direction:column;
+                        align-items:center;
+                        gap:12px;
+                    ">
+
+                    <!-- MOVIE POSTER -->
+                    <img
+                        src="{{ url_for('static', filename='images/movies/' ~ booking.poster) }}"
+                        alt="{{ booking.title }}"
+                        style="
+                            width:285px;
+                            border-radius:14px;
+                            box-shadow:0 6px 18px rgba(0,0,0,0.4);
+                        ">
+                </div>
+
+            </div>
+
+            <!-- ACTIONS -->
+            <div
+                style="
+                    display:flex;
+                    justify-content:space-between;
+                    align-items:center;
+                    margin-top:22px;
+                ">
+                <a href="/my-bookings" style="font-weight:700;">
+                    📂 My Bookings
+                </a>
+
+                <button
+                    onclick="downloadTicket()"
+                    style="
+                        padding:10px 18px;
+                        background:#e50914;
+                        color:white;
+                        border:none;
+                        border-radius:8px;
+                        font-weight:800;
+                        cursor:pointer;
+                    ">
+                    📥 Download Ticket
+                </button>
+
+                <a href="/cities" style="font-weight:700;">
+                    🏠 Back to Home
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- 📥 DOWNLOAD SCRIPT -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<script>
+function downloadTicket() {
+    html2canvas(document.getElementById("ticket-card"), {
+        scale: 2,
+        useCORS: true,
+        backgroundColor: null
+    }).then(function(canvas) {
+        const link = document.createElement("a");
+        link.download = "ticket_{{ booking.id }}.png";
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+    });
+}
+</script>
+
+<style>
+.glow-ticket {
+    animation: cinematicGlow 3s infinite alternate;
+}
+
+@keyframes cinematicGlow {
+    0% {
+        box-shadow:
+            0 0 18px rgba(229, 9, 20, 0.35),
+            0 0 36px rgba(229, 9, 20, 0.25);
+    }
+    100% {
+        box-shadow:
+            0 0 28px rgba(229, 9, 20, 0.55),
+            0 0 60px rgba(229, 9, 20, 0.35);
+    }
+}
+</style>
+
+
+{% endblock %}
