@@ -208,15 +208,6 @@ This project demonstrates:
 * UI/UX decision making
 * Deployment troubleshooting & production readiness
 
----
-
-## 👤 Author
-
-**Kondeti Aravind**
-4th Year Dual Degree (CSE)
-Indian Institute of Technology Bhubaneswar
-
-🔗 GitHub: [https://github.com/KondetiAravind](https://github.com/KondetiAravind)
 
 ---
 
@@ -225,3 +216,4 @@ Indian Institute of Technology Bhubaneswar
 This project is intended for **educational purposes**.
 
 ---
+
